@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Grão & Raiz Market</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a biblioteca de ícones Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Estilo para a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+         /* Pequeno ajuste para o ícone do carrinho */
+         .cart-count {
+            transform: translate(50%, -50%);
+        }
+        /* Ajuste para inputs de quantidade */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 antialiased">
+
+    <!-- CABEÇALHO (Atualizado com Lógica de Login) -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="./index.html" class="text-3xl font-bold text-green-700">
+                    Grão & Raiz Market
+                </a>
+
+                <!-- Links da Navegação (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="./nossa_loja.html" class="text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                    <a href="./comprar.html" class="text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                    <a href="./promocoes.html" class="text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                    
+                    <!-- Links de Usuário (Desktop) -->
+                    <div id="user-links-desktop" class="flex items-center space-x-6">
+                        <!-- Esta seção será preenchida pelo JavaScript -->
+                    </div>
+
+                    <!-- Carrinho (Ativo) -->
+                    <a id="cart-link-desktop" href="./carrinho.html" class="relative text-green-700">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-desktop" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+
+                <!-- Botão do Menu Móvel -->
+                <div class="lg:hidden flex items-center">
+                     <!-- Carrinho (Móvel - Ativo) -->
+                     <a id="cart-link-mobile" href="./carrinho.html" class="relative text-green-700 mr-4">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-mobile-icon" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-green-700 focus:outline-none">
+                        <i id="menu-icon" class="ph ph-list text-4xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Móvel (Oculto por padrão) -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4">
+                <a href="./nossa_loja.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                <a href="./comprar.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                <a href="./promocoes.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                
+                <hr class="my-2 border-gray-200">
+
+                <!-- Links de Usuário (Móvel) -->
+                <div id="user-links-mobile" class="flex flex-col space-y-2">
+                    <!-- Esta seção será preenchida pelo JavaScript -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL: CARRINHO -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 min-h-screen">
+        <h1 class="text-4xl font-bold text-gray-800 mb-8">Meu Carrinho</h1>
+
+        <!-- Container do Carrinho (Lista de Itens + Resumo) -->
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Lista de Itens (Ocupa 2/3) -->
+            <div id="cart-items-container" class="w-full lg:w-2/3">
+                <!-- Mensagem de Carrinho Vazio -->
+                <div id="empty-cart-message" class="hidden bg-white p-8 rounded-lg shadow-lg text-center">
+                    <i class="ph ph-shopping-cart text-6xl text-gray-400 mb-4"></i>
+                    <h2 class="text-2xl font-semibold text-gray-700 mb-2">Seu carrinho está vazio</h2>
+                    <p class="text-gray-500 mb-6">Explore nossos produtos e adicione itens para vê-los aqui.</p>
+                    <a href="./comprar.html" class="bg-green-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300">
+                        Começar a Comprar
+                    </a>
+                </div>
+
+                <!-- Itens do carrinho serão inseridos aqui pelo JavaScript -->
+                
+            </div>
+
+            <!-- Resumo do Pedido (Ocupa 1/3) -->
+            <div id="order-summary" class="w-full lg:w-1/3">
+                <div class="bg-white p-6 rounded-lg shadow-lg sticky top-24">
+                    <h2 class="text-2xl font-semibold text-gray-800 border-b border-gray-200 pb-4 mb-4">Resumo do Pedido</h2>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Frete</span>
+                            <span>Grátis</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <div class="flex justify-between text-xl font-bold text-gray-900 mb-6">
+                            <span>Total</span>
+                            <span id="summary-total">R$ 0,00</span>
+                        </div>
+
+                        <button id="checkout-button" class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition duration-300 shadow-md disabled:bg-gray-400">
+                            Finalizar Compra
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- RODAPÉ (Igual ao das outras páginas) -->
+    <footer class="bg-gray-800 text-white py-12 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Sobre -->
+            <div>
+                <h4 class="text-2xl font-bold mb-4">Grão & Raiz Market</h4>
+                <p class="text-gray-400">Levando produtos frescos e de qualidade direto para a sua casa, com a facilidade da compra online.</p>
+            </div>
+            <!-- Links Rápidos -->
+            <div>
+                <h5 class="text-lg font-semibold mb-4">Navegue</h5>
+                <ul class="space-y-2">
+                    <li><a href="./index.html" class="text-gray-400 hover:text-white">Página Principal</a></li>
+                    <li><a href="./comprar.html" class="text-gray-400 hover:text-white">Comprar</a></li>
+                    <li><a href="./promocoes.html" class="text-gray-400 hover:text-white">Promoções</a></li>
+                    <li><a href="./nossa_loja.html" class="text-gray-400 hover:text-white">Nossa Loja</a></li>
+                </ul>
+            </div>
+            <!-- Contato -->
+            <div>
+                <h5 class="text-lg font-semibold mb-4">Contato</h5>
+                <ul class="space-y-2 text-gray-400">
+                    <li>Email: contato@graoeraiz.com</li>
+                    <li>Telefone: (11) 98765-4321</li>
+                    <li>Endereço: Rua Fictícia, 123, São Paulo/SP</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500">
+            &copy; 2025 Grão & Raiz Market. Todos os direitos reservados.
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // *** CORRIGIDO: Verificador de Login ***
+            function checkLogin() {
+                const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+                if (!loggedInUser) {
+                    // CORRIGIDO: Adicionado "./" para garantir o caminho relativo
+                    window.location.href = './login.html';
+                }
+            }
+            // Executa a verificação
+            checkLogin(); 
+            // O resto do script só roda se o usuário estiver logado
+
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            // --- Lógica do Menu Móvel ---
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    if (isHidden) {
+                        menuIcon.classList.remove('ph-x');
+                        menuIcon.classList.add('ph-list');
+                    } else {
+                        menuIcon.classList.remove('ph-list');
+                        menuIcon.classList.add('ph-x');
+                    }
+                });
+            }
+
+            // --- Lógica de Atualização do Cabeçalho (Login/Logout) ---
+            function updateHeader() {
+                const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+                const userLinksDesktop = document.getElementById('user-links-desktop');
+                const userLinksMobile = document.getElementById('user-links-mobile');
+                
+                const cartLinkDesktop = document.getElementById('cart-link-desktop');
+                const cartLinkMobile = document.getElementById('cart-link-mobile');
+                // CORRIGIDO: Adicionado "./" aos caminhos
+                const cartHref = loggedInUser ? './carrinho.html' : './login.html';
+
+                if (!userLinksDesktop || !userLinksMobile || !cartLinkDesktop || !cartLinkMobile) return;
+
+                cartLinkDesktop.href = cartHref;
+                cartLinkMobile.href = cartHref;
+
+
+                let desktopLinks = '';
+                let mobileLinks = '';
+
+                if (loggedInUser) {
+                    // Usuário está logado
+                    desktopLinks = `
+                        <span class="text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                        ${loggedInUser.role === 'admin' ? '<a href="./admin.html" class="text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                        <button id="logout-button-desktop" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600">Sair</button>
+                    `;
+                    mobileLinks = `
+                        <span class="block py-2 text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                        ${loggedInUser.role === 'admin' ? '<a href="./admin.html" class="block py-2 text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                        <button id="logout-button-mobile" class="w-full text-left bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 mt-2">Sair</button>
+                    `;
+                } else {
+                    // Usuário não está logado
+                    desktopLinks = `
+                        <a href="./login.html" class="text-gray-600 hover:text-green-700 font-medium">Login</a>
+                        <a href="./cadastro.html" class="text-gray-600 hover:text-green-700 font-medium">Cadastro</a>
+                    `;
+                    mobileLinks = `
+                        <a href="./login.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Login</a>
+                        <a href="./cadastro.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Cadastro</a>
+                    `;
+                }
+
+                userLinksDesktop.innerHTML = desktopLinks;
+                userLinksMobile.innerHTML = mobileLinks;
+
+                // Adiciona listeners aos botões de logout, se existirem
+                if (loggedInUser) {
+                    const logoutDesktop = document.getElementById('logout-button-desktop');
+                    const logoutMobile = document.getElementById('logout-button-mobile');
+                    
+                    if(logoutDesktop) logoutDesktop.addEventListener('click', logout);
+                    if(logoutMobile) logoutMobile.addEventListener('click', logout);
+                }
+            }
+            
+            // --- Função de Logout ---
+            function logout() {
+                sessionStorage.removeItem('loggedInUser');
+                // CORRIGIDO: Adicionado "./" para garantir o caminho relativo
+                window.location.href = './index.html'; // Redirecionado para o index
+            }
+
+            // --- Lógica de Atualização do Carrinho (Contador) ---
+            window.updateCartCount = function() {
+                const cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                const countDesktop = document.getElementById('cart-count-desktop');
+                const countMobileIcon = document.getElementById('cart-count-mobile-icon');
+
+                if(countDesktop && countMobileIcon) {
+                    countDesktop.textContent = totalItems;
+                    countMobileIcon.textContent = totalItems;
+
+                    if (totalItems > 0) {
+                        countDesktop.classList.remove('hidden');
+                        countMobileIcon.classList.remove('hidden');
+                    } else {
+                        countDesktop.classList.add('hidden');
+                        countMobileIcon.classList.add('hidden');
+                    }
+                }
+            }
+
+            // --- LÓGICA ESPECIAL DA PÁGINA DO CARRINHO ---
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const orderSummary = document.getElementById('order-summary');
+            const summarySubtotal = document.getElementById('summary-subtotal');
+            const summaryTotal = document.getElementById('summary-total');
+            const checkoutButton = document.getElementById('checkout-button');
+
+            function renderCart() {
+                const cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+                
+                // Limpa apenas os itens, não a mensagem de "vazio"
+                // Correção: Melhor limpar tudo e readicionar a mensagem se necessário.
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.appendChild(emptyCartMessage); // Adiciona a mensagem de volta
+                    emptyCartMessage.classList.remove('hidden');
+                    orderSummary.classList.add('hidden'); 
+                } else {
+                    emptyCartMessage.classList.add('hidden');
+                    orderSummary.classList.remove('hidden');
+                    
+                    let subtotal = 0;
+                    
+                    cart.forEach(item => {
+                        // Usa o preço promocional se estiver em promoção
+                        const priceToUse = item.onSale && item.salePrice ? item.salePrice : item.price;
+                        const itemTotal = priceToUse * item.quantity;
+                        subtotal += itemTotal;
+                        
+                        const itemElement = document.createElement('div');
+                        itemElement.className = 'bg-white p-4 rounded-lg shadow-md flex items-center gap-4 mb-4';
+                        itemElement.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                            <div class="flex-grow">
+                                <h3 class="text-lg font-semibold text-gray-800">${item.name}</h3>
+                                <p class="text-sm text-gray-500">Preço: R$ ${priceToUse.toFixed(2)}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <!-- CORREÇÃO: Removido as aspas simples de '${item.id}' para passar como número -->
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 bg-gray-200 rounded-full font-bold text-lg text-gray-700 hover:bg-gray-300">-</button>
+                                <input type="number" value="${item.quantity}" min="1" class="w-14 text-center border border-gray-300 rounded-md" readonly>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 bg-gray-200 rounded-full font-bold text-lg text-gray-700 hover:bg-gray-300">+</button>
+                            </div>
+                            <div class="text-right w-24">
+                                <p class="text-lg font-bold text-green-700">R$ ${itemTotal.toFixed(2)}</p>
+                                <button onclick="removeFromCart(${item.id})" class="text-sm text-red-500 hover:text-red-700 font-medium">Remover</button>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(itemElement);
+                    });
+
+                    summarySubtotal.textContent = `R$ ${subtotal.toFixed(2)}`;
+                    summaryTotal.textContent = `R$ ${subtotal.toFixed(2)}`;
+                    checkoutButton.disabled = false;
+                }
+                
+                updateCartCount();
+            }
+
+            // --- Funções de Manipulação do Carrinho (expostas globalmente) ---
+            window.updateQuantity = (id, change) => {
+                // *** CORREÇÃO APLICADA AQUI ***
+                // O ID vem do onclick como número, mas vamos garantir (caso venha de outro lugar)
+                // Na verdade, o onclick passa o ID como string. Precisamos convertê-lo.
+                const numericId = parseInt(id); 
+                let cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+                const item = cart.find(i => i.id === numericId); // Compara número com número
+
+                if (item) {
+                    item.quantity += change;
+                    if (item.quantity <= 0) {
+                        // Remove o item se a quantidade for 0 ou menos
+                        cart = cart.filter(i => i.id !== numericId);
+                    }
+                    localStorage.setItem('marketCart', JSON.stringify(cart));
+                    renderCart(); 
+                }
+            };
+
+            window.removeFromCart = (id) => {
+                // *** CORREÇÃO APLICADA AQUI ***
+                const numericId = parseInt(id); // Converte o ID de string para número
+                let cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+                cart = cart.filter(i => i.id !== numericId); // Compara número com número
+                localStorage.setItem('marketCart', JSON.stringify(cart));
+                renderCart();
+            };
+
+            // --- Execução Inicial ---
+            updateHeader(); 
+            renderCart(); 
+        });
+    </script>
+
+</body>
+</html>
+

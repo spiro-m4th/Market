@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Grão & Raiz Market</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a biblioteca de ícones Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Estilo para a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+         /* Pequeno ajuste para o ícone do carrinho */
+         .cart-count {
+            transform: translate(50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 antialiased">
+
+    <!-- CABEÇALHO (Atualizado com Lógica de Login) -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="text-3xl font-bold text-green-700">
+                    Grão & Raiz Market
+                </a>
+
+                <!-- Links da Navegação (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="nossa_loja.html" class="text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                    <a href="comprar.html" class="text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                    <a href="promocoes.html" class="text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                    
+                    <!-- Links de Usuário (Desktop) -->
+                    <div id="user-links-desktop" class="flex items-center space-x-6">
+                        <!-- Esta seção será preenchida pelo JavaScript -->
+                    </div>
+
+                    <!-- Carrinho -->
+                    <a href="carrinho.html" class="relative text-gray-600 hover:text-green-700">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-desktop" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+
+                <!-- Botão do Menu Móvel -->
+                <div class="lg:hidden flex items-center">
+                     <!-- Carrinho (Móvel) -->
+                     <a href="carrinho.html" class="relative text-gray-600 hover:text-green-700 mr-4">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-mobile-icon" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-green-700 focus:outline-none">
+                        <i id="menu-icon" class="ph ph-list text-4xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Móvel (Oculto por padrão) -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4">
+                <a href="nossa_loja.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                <a href="comprar.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                <a href="promocoes.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                
+                <hr class="my-2 border-gray-200">
+
+                <!-- Links de Usuário (Móvel) -->
+                <div id="user-links-mobile" class="flex flex-col space-y-2">
+                    <!-- Esta seção será preenchida pelo JavaScript -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL: FORMULÁRIO DE CADASTRO -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center min-h-screen">
+        <div class="bg-white p-8 md:p-12 rounded-lg shadow-xl w-full max-w-lg mt-10">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Crie sua Conta</h1>
+            
+            <!-- Mensagem de Erro -->
+            <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
+                <!-- Mensagem de erro será inserida aqui -->
+            </div>
+
+            <!-- Mensagem de Sucesso -->
+            <div id="success-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-4">
+                Cadastro realizado com sucesso! Redirecionando para o login...
+            </div>
+
+            <form id="register-form" class
+="space-y-5">
+                <div>
+                    <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome de Usuario</label>
+                    <input type="text" id="nome" name="nome" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="email" name="email" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label for="senha" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" id="senha" name="senha" required minlength="6"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <p class="text-xs text-gray-500 mt-1">Mínimo de 6 caracteres.</p>
+                </div>
+                <div>
+                    <label for="confirmar-senha" class="block text-sm font-medium text-gray-700 mb-1">Confirmar Senha</label>
+                    <input type="password" id="confirmar-senha" name="confirmar-senha" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition duration-300 shadow-md">
+                    Cadastrar
+                </button>
+            </form>
+
+            <p class="text-center text-gray-600 mt-6">
+                Já tem uma conta? 
+                <a href="login.html" class="text-green-600 hover:text-green-800 font-medium">Faça login</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- RODAPÉ (Igual ao das outras páginas) -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Sobre -->
+            <div>
+                <h4 class="text-2xl font-bold mb-4">Grão & Raiz Market</h4>
+                <p class="text-gray-400">Levando produtos frescos e de qualidade direto para a sua casa, com a facilidade da compra online.</p>
+            </div>
+            <!-- Links Rápidos -->
+            <div>
+                <h5 class="text-lg font-semibold mb-4">Navegue</h5>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white">Página Principal</a></li>
+                    <li><a href="comprar.html" class="text-gray-400 hover:text-white">Comprar</a></li>
+                    <li><a href="promocoes.html" class="text-gray-400 hover:text-white">Promoções</a></li>
+                    <li><a href="nossa_loja.html" class="text-gray-400 hover:text-white">Nossa Loja</a></li>
+                </ul>
+            </div>
+            <!-- Contato -->
+            <div>
+                <h5 class="text-lg font-semibold mb-4">Contato</h5>
+                <ul class="space-y-2 text-gray-400">
+                    <li>Email: contato@graoeraiz.com</li>
+                    <li>Telefone: (11) 98765-4321</li>
+                    <li>Endereço: Rua Fictícia, 123, São Paulo/SP</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500">
+            &copy; 2025 Grão & Raiz Market. Todos os direitos reservados.
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const registerForm = document.getElementById('register-form');
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+
+            // --- Lógica do Menu Móvel ---
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    if (isHidden) {
+                        menuIcon.classList.remove('ph-x');
+                        menuIcon.classList.add('ph-list');
+                    } else {
+                        menuIcon.classList.remove('ph-list');
+                        menuIcon.classList.add('ph-x');
+                    }
+                });
+            }
+
+            // --- Lógica do Formulário de Cadastro ---
+            if (registerForm) {
+                registerForm.addEventListener('submit', handleRegister);
+            }
+
+            function handleRegister(event) {
+                event.preventDefault(); // Impede o envio real do formulário
+                
+                // Oculta mensagens anteriores
+                errorMessage.classList.add('hidden');
+                successMessage.classList.add('hidden');
+
+                // Pega os valores
+                const nome = document.getElementById('nome').value;
+                const email = document.getElementById('email').value;
+                const senha = document.getElementById('senha').value;
+                const confirmarSenha = document.getElementById('confirmar-senha').value;
+
+                // Validação 1: Senhas não conferem
+                if (senha !== confirmarSenha) {
+                    showError("As senhas não conferem.");
+                    return;
+                }
+
+                // *** CORREÇÃO APLICADA AQUI ***
+                // Pega os usuários do localStorage. Se não existir, inicializa como um array vazio [].
+                const users = JSON.parse(localStorage.getItem('marketUsers')) || [];
+
+                // Validação 2: Email já existe
+                const existingUser = users.find(user => user.email === email);
+                if (existingUser) {
+                    showError("Este email já está cadastrado.");
+                    return;
+                }
+                
+                // --- Sucesso no Cadastro ---
+                
+                // Cria o novo usuário
+                const newUser = {
+                    id: Date.now().toString(), // ID simples baseado no timestamp
+                    nome: nome,
+                    email: email,
+                    senha: senha, // Em um app real, isso deve ser criptografado!
+                    role: 'common' // Papel padrão
+                };
+
+                // Adiciona o novo usuário à lista
+                users.push(newUser);
+
+                // Salva a lista atualizada de volta no localStorage
+                localStorage.setItem('marketUsers', JSON.stringify(users));
+
+                // Mostra mensagem de sucesso e redireciona
+                showSuccess();
+                setTimeout(() => {
+                    window.location.href = 'login.html'; // Redireciona para o login
+                }, 2000); // Espera 2 segundos
+            }
+
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.classList.remove('hidden');
+            }
+
+            function showSuccess() {
+                successMessage.classList.remove('hidden');
+            }
+
+
+            // --- Lógica de Atualização do Cabeçalho (Login/Logout) ---
+            function updateHeader() {
+                const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+                const userLinksDesktop = document.getElementById('user-links-desktop');
+                const userLinksMobile = document.getElementById('user-links-mobile');
+
+                // Se os elementos não existirem (ex: erro no HTML), pare a execução
+                if (!userLinksDesktop || !userLinksMobile) return;
+
+                let desktopLinks = '';
+                let mobileLinks = '';
+
+                if (loggedInUser) {
+                    // Usuário está logado
+                    desktopLinks = `
+                        <span class="text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                        ${loggedInUser.role === 'admin' ? '<a href="#" class="text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                        <button id="logout-button-desktop" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600">Sair</button>
+                    `;
+                    mobileLinks = `
+                        <span class="block py-2 text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                        ${loggedInUser.role === 'admin' ? '<a href="#" class="block py-2 text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                        <button id="logout-button-mobile" class="w-full text-left bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 mt-2">Sair</button>
+                    `;
+                } else {
+                    // Usuário não está logado
+                    desktopLinks = `
+                        <a href="login.html" class="text-gray-600 hover:text-green-700 font-medium">Login</a>
+                        <a href="cadastro.html" class="text-green-700 font-bold border-b-2 border-green-700">Cadastro</a>
+                    `;
+                    mobileLinks = `
+                        <a href="login.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Login</a>
+                        <a href="cadastro.html" class="block py-2 text-green-700 font-bold">Cadastro</a>
+                    `;
+                }
+
+                userLinksDesktop.innerHTML = desktopLinks;
+                userLinksMobile.innerHTML = mobileLinks;
+
+                // Adiciona listeners aos botões de logout, se existirem
+                if (loggedInUser) {
+                    // Verifica se os botões existem antes de adicionar listeners
+                    const logoutDesktop = document.getElementById('logout-button-desktop');
+                    const logoutMobile = document.getElementById('logout-button-mobile');
+                    
+                    if(logoutDesktop) logoutDesktop.addEventListener('click', logout);
+                    if(logoutMobile) logoutMobile.addEventListener('click', logout);
+                }
+            }
+            
+            // --- Função de Logout ---
+            function logout() {
+                sessionStorage.removeItem('loggedInUser');
+                // Recarrega a página atual para atualizar o cabeçalho
+                window.location.reload();
+            }
+
+            // --- Lógica de Atualização do Carrinho (Contador) ---
+            window.updateCartCount = function() {
+                const cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                const countDesktop = document.getElementById('cart-count-desktop');
+                const countMobileIcon = document.getElementById('cart-count-mobile-icon');
+
+                // Verifica se os elementos existem
+                if(countDesktop && countMobileIcon) {
+                    countDesktop.textContent = totalItems;
+                    countMobileIcon.textContent = totalItems;
+
+                    if (totalItems > 0) {
+                        countDesktop.classList.remove('hidden');
+                        countMobileIcon.classList.remove('hidden');
+                    } else {
+                        countDesktop.classList.add('hidden');
+                        countMobileIcon.classList.add('hidden');
+                    }
+                }
+            }
+
+            // --- Execução Inicial ---
+            updateHeader(); // Atualiza o cabeçalho com base no status de login
+            updateCartCount(); // Atualiza o contador do carrinho
+        });
+    </script>
+
+</body>
+</html>
+

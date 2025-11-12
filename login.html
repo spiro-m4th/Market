@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Grão & Raiz Market</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a biblioteca de ícones Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .cart-count { transform: translate(50%, -50%); }
+    </style>
+</head>
+<body class="bg-gray-100 antialiased">
+
+    <!-- CABEÇALHO (Atualizado com Lógica de Login e Admin) -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="./index.html" class="text-3xl font-bold text-green-700">
+                    Grão & Raiz Market
+                </a>
+
+                <!-- Links da Navegação (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="./nossa_loja.html" class="text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                    <a href="./comprar.html" class="text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                    <a href="./promocoes.html" class="text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                    
+                    <!-- Links de Usuário (Desktop) -->
+                    <div id="user-links-desktop" class="flex items-center space-x-6">
+                        <!-- JS vai preencher -->
+                    </div>
+
+                    <!-- Carrinho -->
+                    <a id="cart-link-desktop" href="./carrinho.html" class="relative text-gray-600 hover:text-green-700">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-desktop" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+
+                <!-- Botão do Menu Móvel -->
+                <div class="lg:hidden flex items-center">
+                     <a id="cart-link-mobile" href="./carrinho.html" class="relative text-gray-600 hover:text-green-700 mr-4">
+                        <i class="ph ph-shopping-cart text-3xl"></i>
+                        <span id="cart-count-mobile-icon" class="cart-count absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                    <button id="mobile-menu-button" class="text-gray-600 hover:text-green-700 focus:outline-none">
+                        <i id="menu-icon" class="ph ph-list text-4xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Móvel (Oculto por padrão) -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4">
+                <a href="./nossa_loja.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Nossa Loja</a>
+                <a href="./comprar.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Comprar</a>
+                <a href="./promocoes.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Promoções</a>
+                <hr class="my-2 border-gray-200">
+                <div id="user-links-mobile" class="flex flex-col space-y-2">
+                    <!-- JS vai preencher -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL: FORMULÁRIO DE LOGIN -->
+    <!-- Ajustado para ficar mais parecido com a página de cadastro -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 flex items-center justify-center min-h-screen">
+        <div class="bg-white p-8 md:p-12 rounded-lg shadow-xl w-full max-w-lg mt-10">
+            <div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Acesse sua conta
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Ou
+                    <a href="./cadastro.html" class="font-medium text-green-600 hover:text-green-500">
+                        cadastre-se gratuitamente
+                    </a>
+                </p>
+            </div>
+            
+            <!-- Mensagem de Erro -->
+            <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mt-6" role="alert">
+                <strong class="font-bold">Erro!</strong>
+                <span class="block sm:inline" id="error-text">Usuário ou senha inválidos.</span>
+            </div>
+
+            <!-- 
+                AJUSTE: 
+                A estrutura do formulário (space-y-5) e as classes dos inputs
+                foram atualizadas para serem idênticas às de cadastro.html
+            -->
+            <form id="login-form" class="mt-8 space-y-5" action="#" method="POST">
+                <input type="hidden" name="remember" value="true">
+                
+                <div>
+                    <label for="login-id" class="block text-sm font-medium text-gray-700 mb-1">Email ou Nome de Usuário</label>
+                    <input id="login-id" name="login-id" type="text" autocomplete="email" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                
+
+                <div class="flex items-center justify-between pt-2"> <!-- pt-2 adicionado para espaçamento -->
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-green-600 hover:text-green-500">
+                            Esqueceu sua senha?
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition duration-300 shadow-md">
+                        Entrar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <!-- RODAPÉ (Simplificado, pois é uma página de auth) -->
+    <footer class="bg-gray-100 text-gray-500 py-4 text-center">
+        &copy; 2025 Grão & Raiz Market.
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script>
+        
+        // --- FUNÇÕES GLOBAIS (PARA CONSISTÊNCIA) ---
+
+        // --- Inicializador do "Banco de Dados" de Produtos ---
+        function initializeProducts() {
+            let products = JSON.parse(localStorage.getItem('marketProducts'));
+            if (!products || products.length === 0) {
+                products = [
+                    { id: 1700000000001, name: "Maçã Gala (Kg)", price: 7.99, category: "frutas", image: "https://placehold.co/300x200/F87171/450A0A?text=Maçã+Gala", description: "Maçãs frescas e suculentas.", onSale: false, salePrice: null },
+                    { id: 1700000000002, name: "Banana Nanica (Kg)", price: 5.49, category: "frutas", image: "https://placehold.co/300x200/FDE047/713F12?text=Banana+Nanica", description: "Ideal para vitaminas e sobremesas.", onSale: false, salePrice: null },
+                    { id: 1700000000003, name: "Uva Crimson (500g)", price: 10.99, category: "frutas", image: "https://placehold.co/300x200/C084FC/581C87?text=Uva+Crimson", description: "Uvas doces e sem semente.", onSale: true, salePrice: 8.99 },
+                ];
+                localStorage.setItem('marketProducts', JSON.stringify(products));
+            }
+            return products;
+        }
+
+
+        // --- Lógica de Atualização do Carrinho (Contador) ---
+        window.updateCartCount = function() {
+            const cart = JSON.parse(localStorage.getItem('marketCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            const countDesktop = document.getElementById('cart-count-desktop');
+            const countMobileIcon = document.getElementById('cart-count-mobile-icon');
+
+            if(countDesktop && countMobileIcon) {
+                countDesktop.textContent = totalItems;
+                countMobileIcon.textContent = totalItems;
+
+                if (totalItems > 0) {
+                    countDesktop.classList.remove('hidden');
+                    countMobileIcon.classList.remove('hidden');
+                } else {
+                    countDesktop.classList.add('hidden');
+                    countMobileIcon.classList.add('hidden');
+                }
+            }
+        }
+
+
+        // --- Lógica de Atualização do Cabeçalho (Login/Logout/Admin) ---
+        function updateHeader() {
+            const loggedInUser = JSON.parse(sessionStorage.getItem('loggedInUser'));
+            const userLinksDesktop = document.getElementById('user-links-desktop');
+            const userLinksMobile = document.getElementById('user-links-mobile');
+            
+            const cartLinkDesktop = document.getElementById('cart-link-desktop');
+            const cartLinkMobile = document.getElementById('cart-link-mobile');
+            
+            const cartHref = loggedInUser ? './carrinho.html' : './login.html';
+
+            if (!userLinksDesktop || !userLinksMobile || !cartLinkDesktop || !cartLinkMobile) return;
+
+            cartLinkDesktop.href = cartHref;
+            cartLinkMobile.href = cartHref;
+
+            let desktopLinks = '';
+            let mobileLinks = '';
+
+            if (loggedInUser) {
+                // Usuário está logado
+                desktopLinks = `
+                    <span class="text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                    <!-- Link Admin (Inativo nesta página) -->
+                    ${loggedInUser.role === 'admin' ? '<a href="./admin.html" class="text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                    <button id="logout-button-desktop" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600">Sair</button>
+                `;
+                mobileLinks = `
+                    <span class="block py-2 text-gray-700 font-medium">Olá, ${loggedInUser.nome.split(' ')[0]}</span>
+                    <!-- Link Admin (Inativo nesta página) -->
+                    ${loggedInUser.role === 'admin' ? '<a href="./admin.html" class="block py-2 text-blue-600 hover:text-blue-800 font-bold">Painel Admin</a>' : ''}
+                    <button id="logout-button-mobile" class="w-full text-left bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-600 mt-2">Sair</button>
+                `;
+            } else {
+                // Usuário não está logado
+                // Link Ativo (Login)
+                desktopLinks = `
+                    <a href="./login.html" class="text-green-700 font-bold border-b-2 border-green-700 pb-1">Login</a>
+                    <a href="./cadastro.html" class="text-gray-600 hover:text-green-700 font-medium">Cadastro</a>
+                `;
+                mobileLinks = `
+                    <a href="./login.html" class="block py-2 text-green-700 font-bold">Login</a>
+                    <a href="./cadastro.html" class="block py-2 text-gray-600 hover:text-green-700 font-medium">Cadastro</a>
+                `;
+            }
+
+            userLinksDesktop.innerHTML = desktopLinks;
+            userLinksMobile.innerHTML = mobileLinks;
+
+            // Adiciona listeners aos botões de logout, se existirem
+            if (loggedInUser) {
+                const logoutDesktop = document.getElementById('logout-button-desktop');
+                const logoutMobile = document.getElementById('logout-button-mobile');
+                
+                if(logoutDesktop) logoutDesktop.addEventListener('click', logout);
+                if(logoutMobile) logoutMobile.addEventListener('click', logout);
+            }
+        }
+        
+        // --- Função de Logout ---
+        function logout() {
+            sessionStorage.removeItem('loggedInUser');
+            window.location.href = './index.html'; // Redireciona para a home ao sair
+        }
+
+        
+        // --- LÓGICA ESPECÍFICA DA PÁGINA DE LOGIN ---
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Inicializa o "Banco de Usuários" ---
+            function initializeUsers() {
+                let users = JSON.parse(localStorage.getItem('marketUsers'));
+                if (!users) {
+                    users = [];
+                }
+                // Garante que o usuário Master sempre exista
+                const masterExists = users.find(u => u.nome === 'master');
+                if (!masterExists) {
+                    users.push({
+                        nome: 'master',
+                        email: 'master@admin.com',
+                        senha: '#Master123',
+                        role: 'admin'
+                    });
+                }
+                localStorage.setItem('marketUsers', JSON.stringify(users));
+                return users;
+            }
+
+            // --- Lógica do Formulário de Login ---
+            const loginForm = document.getElementById('login-form');
+            const errorMessage = document.getElementById('error-message');
+            const errorText = document.getElementById('error-text');
+
+            if(loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    errorMessage.classList.add('hidden'); // Esconde o erro
+
+                    const loginId = document.getElementById('login-id').value;
+                    const senha = document.getElementById('password').value;
+
+                    const users = initializeUsers();
+
+                    // --- AJUSTE: Procura por nome OU email ---
+                    const user = users.find(u => (u.email === loginId || u.nome === loginId) && u.senha === senha);
+
+                    if (user) {
+                        // Sucesso
+                        sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+                        window.location.href = './index.html'; // Redireciona para a home
+                    } else {
+                        // Erro
+                        errorText.textContent = "Email, usuário ou senha inválidos.";
+                        errorMessage.classList.remove('hidden');
+                    }
+                });
+            }
+
+            // --- Lógica do Menu Móvel ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    if (isHidden) {
+                        menuIcon.classList.remove('ph-x');
+                        menuIcon.classList.add('ph-list');
+                    } else {
+                        menuIcon.classList.remove('ph-list');
+                        menuIcon.classList.add('ph-x');
+                    }
+                });
+            }
+
+            // --- Atualizações Iniciais ---
+            initializeUsers(); // Garante que o master exista
+            initializeProducts(); // Garante que os produtos padrão existam
+            updateHeader(); // Atualiza o cabeçalho (mostra login ou olá)
+            updateCartCount(); // Atualiza o contador do carrinho
+        });
+    </script>
+
+</body>
+</html>
+
